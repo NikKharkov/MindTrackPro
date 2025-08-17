@@ -1,0 +1,35 @@
+CREATE TABLE NoteEntry (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    text TEXT NOT NULL,
+    emojiId INTEGER NOT NULL,
+    createdAt INTEGER NOT NULL
+);
+
+insertNote:
+INSERT INTO NoteEntry(text, emojiId, createdAt)
+VALUES (?, ?, ?);
+
+getLastInsertId:
+SELECT last_insert_rowid();
+
+getAllNotes:
+SELECT * FROM NoteEntry
+ORDER BY createdAt DESC;
+
+getNoteById:
+SELECT * FROM NoteEntry
+WHERE id = ?;
+
+updateNote:
+UPDATE NoteEntry
+SET text = ?, emojiId = ?, createdAt = ?
+WHERE id = ?;
+
+deleteNoteById:
+DELETE FROM NoteEntry
+WHERE id = ?;
+
+getNotesInDateRange:
+SELECT * FROM NoteEntry
+WHERE createdAt BETWEEN ? AND ?
+ORDER BY createdAt DESC;
